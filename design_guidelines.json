@@ -1,0 +1,98 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) + Retro-Futurism 'Technical' Look",
+  "typography": {
+    "fonts": {
+      "heading": "Outfit",
+      "body": "IBM Plex Sans",
+      "monospace": "JetBrains Mono"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl font-semibold",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "labels": "text-xs tracking-[0.2em] uppercase font-bold text-muted-foreground",
+      "numbers": "font-mono tracking-tight"
+    }
+  },
+  "colors": {
+    "background": "#0a0a0c",
+    "foreground": "#ffffff",
+    "card": "#121216",
+    "card_foreground": "#f8f9fa",
+    "popover": "#121216",
+    "popover_foreground": "#f8f9fa",
+    "primary": "#00e676",
+    "primary_foreground": "#000000",
+    "secondary": "#1c1c22",
+    "secondary_foreground": "#ffffff",
+    "muted": "#1c1c22",
+    "muted_foreground": "#8b8b93",
+    "accent": "#00b0ff",
+    "accent_foreground": "#000000",
+    "destructive": "#ff1744",
+    "destructive_foreground": "#ffffff",
+    "border": "#27272f",
+    "input": "#27272f",
+    "ring": "#00e676",
+    "custom": {
+      "profits": "#00e676",
+      "losses": "#ff1744",
+      "warnings": "#ffc400"
+    }
+  },
+  "visual_enhancers": {
+    "surfaces": {
+      "dashboard_cards": "Flat background, 1px solid border (border-border), no soft shadow. Strict technical grid look.",
+      "headers": "Crystal Glassmorphism: backdrop-blur-xl bg-[#0a0a0c]/80 with 1px border-b border-white/10.",
+      "modals": "Solid #121216 with 1px border-border, use primary neon lines for active states."
+    },
+    "effects": {
+      "borders": "Grid Borders: Expose the skeleton. Data tables and cards should have visible thin borders to look like a terminal/command-center."
+    }
+  },
+  "layout": {
+    "spacing": "Dense 'Control Room' grid. gap-4 or gap-6 between widgets. p-6 internal padding for cards.",
+    "grid": {
+      "base": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4",
+      "spans": "Main chart spans 2-3 columns, summary metrics span 1 column. Use h-full to match neighbors."
+    }
+  },
+  "motion": {
+    "hover": "Always set hover text explicitly (hover:bg-secondary hover:text-white). Focus states must have high contrast rings.",
+    "transitions": "Fast, precise micro-interactions (0.15s ease). Avoid long dramatic animations; traders need speed."
+  },
+  "component_strategy": {
+    "general": "Use Shadcn components but override radii to be sharp (rounded-none or rounded-sm max 4px). No Vercel-look.",
+    "tables": "Dense rows. Profit/Loss columns must use custom colors (#00e676 / #ff1744) and monospace font.",
+    "charts": "Recharts. Dark grids, glowing neon lines for data series. No fill under lines to keep it clean.",
+    "forms": "Inputs must have clear 1px borders, neon focus rings."
+  },
+  "assets": {
+    "icons": "lucide-react",
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://images.unsplash.com/photo-1763888450809-4125d93fa56b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwxfHx0cmFkaW5nJTIwY2hhcnRzJTIwZGFya3xlbnwwfHx8fDE3NzU1ODEzOTR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract streaks of light, use for login/register page background with dark overlay."
+      },
+      {
+        "category": "empty_state",
+        "url": "https://images.pexels.com/photos/30268012/pexels-photo-30268012.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Detailed stock market chart for empty state vaults or analytics placeholders."
+      }
+    ]
+  },
+  "testing": "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., data-testid='login-submit-button').",
+  "instructions_to_main_agent": [
+    "Override default shadcn CSS variables in globals.css/index.css with the provided HEX/HSL equivalents to enforce the dark theme natively.",
+    "Install Google Fonts 'Outfit', 'IBM Plex Sans', and 'JetBrains Mono'.",
+    "Ensure 'JetBrains Mono' is applied to ALL numerical financial data, tables, and charts.",
+    "Build the dashboard using the 'Control Room' grid layout: tight gaps, no drop shadows, 1px borders everywhere.",
+    "Apply conditional classes to colorize profits (text-[#00e676]) and losses (text-[#ff1744]) automatically.",
+    "Implement the Lot Size Calculator as a floating/draggable modal or a persistent sidebar widget using Shadcn Dialog/Sheet.",
+    "Add data-testid attributes to all buttons, links, inputs, and major data containers."
+  ]
+}
