@@ -537,7 +537,8 @@ async def get_analytics_summary(
     total_pnl = round(sum(pnls), 2)
     total_pips = round(sum(t.get("pips", 0) or 0 for t in trades), 1)
     largest_win = round(max(pnls), 2) if pnls else 0
-    largest_loss = round(min(pnls), 2) if pnls else 0
+    loss_pnls = [p for p in pnls if p < 0]
+    largest_loss = round(min(loss_pnls), 2) if loss_pnls else 0
     w_rrs = [t.get("risk_reward") for t in trades if t.get("result") == "Win" and t.get("risk_reward")]
     avg_rr_w = round(sum(w_rrs) / len(w_rrs), 2) if w_rrs else 0
     all_rrs = [t.get("risk_reward") for t in trades if t.get("risk_reward")]

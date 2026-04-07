@@ -59,7 +59,7 @@ export default function LotSizeModal() {
       <SheetTrigger asChild>
         <Button
           data-testid="lot-size-calc-trigger"
-          className="fixed bottom-6 right-6 z-50 bg-[#00e676] text-black hover:bg-[#00c853] shadow-lg shadow-[#00e676]/20 rounded-sm px-4 py-3 font-semibold gap-2"
+          className="fixed bottom-6 left-64 z-[9999] bg-[#00e676] text-black hover:bg-[#00c853] shadow-lg shadow-[#00e676]/20 rounded-sm px-4 py-3 font-semibold gap-2"
         >
           <Calculator className="w-4 h-4" /> Lot Size
         </Button>
